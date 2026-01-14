@@ -1,0 +1,65 @@
+{% extends "results/base.jinja2" %}
+{% import "results/_macros.jinja2" as ui %}
+
+{% block title %}Главная — County Results{% endblock %}
+
+{% block content %}
+  <h1>Результаты по округам</h1>
+  <p class="muted">Табличные представления по округам и агрегаты по штатам.</p>
+
+  <div class="grid">
+    {{ ui.stats_table("Статистика (counts)", stats_counts) }}
+
+    {{ ui.table_dict(
+      "Top-10 округов по текущим голосам",
+      ["Округ", "Штат", "Текущие голоса"],
+      top_counties_by_current_rows
+    ) }}
+  </div>
+
+  <div class="grid">
+    {{ ui.table_dict(
+      "Top-10 штатов по явке (по сумме текущих/всех голосов)",
+      ["Штат", "Явка (%)", "Сумма текущих голосов"],
+      top_states_by_turnout_rows
+    ) }}
+
+    {{ ui.table_dict(
+      "Последние-10 штатов по явке",
+      ["Штат", "Явка (%)", "Сумма текущих голосов"],
+      bottom_states_by_turnout_rows
+    ) }}
+  </div>
+
+  <div class="grid">
+    {{ ui.table_dict(
+      "Распределение процента по округам",
+      ["Диапазон", "Кол-во округов"],
+      percent_distribution_rows
+    ) }}
+
+    {{ ui.table_dict(
+      "Округа с пропущенными данными (percent/total_votes)",
+      ["Штат", "Округ", "Текущие голоса", "Всего голосов"],
+      counties_missing_rows
+    ) }}
+  </div>
+
+  <div class="grid">
+    {{ ui.table_dict(
+      "Агрегаты по штатам (Top 20 по сумме текущих голосов)",
+      ["Штат", "Кол-во округов", "Сумма текущих голосов", "Сумма голосов", "Средний процент"],
+      states_summary_rows
+    ) }}
+  </div>
+
+  <h2 style="margin-top:24px">Отношения БД — Округа</h2>
+
+  <div class="grid">
+    {{ ui.table_dict(
+      "Округа (до 200 по текущим голосам)",
+      ["Штат", "Округ", "Текущие голоса", "Всего голосов", "Процент", "Доля в штате (%)"],
+      counties_rows
+    ) }}
+  </div>
+{% endblock %}
