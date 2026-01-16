@@ -1,7 +1,8 @@
 from django.db.models import Sum, Avg, Count
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404, redirect
 
 from .models import State, County, CountyVote
+from .forms import CountyForm
 
 
 def dashboard(request):
@@ -132,3 +133,40 @@ def dashboard(request):
     ]
 
     return render(request, "results/dashboard.jinja2", context)
+
+
+def county_list(request):
+    qs = County.objects.select_related("state").order_by("state__name", "name")
+    rows = [{"Штат": c.state.name, "Округ": c.name, "id": c.pk} for c in qs]
+    return render(request, "results/county_list.jinja2", {"rows": rows})
+
+
+def county_create(request):
+    if request.method == "POST":
+        form = CountyForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("county_list")
+    else:
+        form = CountyForm()
+    return render(request, "results/county_form.jinja2", {"form": form, "action": "Добавить"})
+
+
+def county_update(request, pk):
+    obj = get_object_or_404(County, pk=pk)
+    if request.method == "POST":
+        form = CountyForm(request.POST, instance=obj)
+        if form.is_valid():
+            form.save()
+            return redirect("county_list")
+    else:
+        form = CountyForm(instance=obj)
+    return render(request, "results/county_form.jinja2", {"form": form, "action": "Редактировать"})
+
+
+def county_delete(request, pk):
+    obj = get_object_or_404(County, pk=pk)
+    if request.method == "POST":
+        obj.delete()
+        return redirect("county_list")
+    return render(request, "results/county_confirm_delete.jinja2", {"obj": obj})

@@ -1,0 +1,21 @@
+{% extends "results/base.jinja2" %}
+
+{% block title %}Форма округа{% endblock %}
+
+{% block content %}
+  <h1>{{ action }} округ</h1>
+  <form method="post">
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+    <div class="card">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        {{ form.non_field_errors }}
+        <label>Название округа<br>{{ form.name }}</label>
+        <label>Штат<br>{{ form.state }}</label>
+        <div style="margin-top:12px">
+          <button type="submit">{{ action }}</button>
+          <a href="/counties/" style="margin-left:12px">Отмена</a>
+        </div>
+      </div>
+    </div>
+  </form>
+{% endblock %}

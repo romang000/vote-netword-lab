@@ -1,0 +1,38 @@
+{% extends "results/base.jinja2" %}
+{% import "results/_macros.jinja2" as ui %}
+
+{% block title %}Округа — список{% endblock %}
+
+{% block content %}
+  <h1>Округа</h1>
+  <p class="muted">Список округов с возможностью добавления, редактирования и удаления.</p>
+
+  <div style="margin:16px 0">
+    <a href="/counties/add/">Добавить округ</a>
+  </div>
+
+  {% if rows and rows|length > 0 %}
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr><th>Штат</th><th>Округ</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ r['Штат'] }}</td>
+              <td>{{ r['Округ'] }}</td>
+              <td>
+                <a href="/counties/{{ r.id }}/edit/">Редактировать</a>
+                &nbsp;|&nbsp;
+                <a href="/counties/{{ r.id }}/delete/">Удалить</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">Нет округов.</p>
+  {% endif %}
+{% endblock %}

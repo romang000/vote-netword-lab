@@ -1,0 +1,16 @@
+{% extends "results/base.jinja2" %}
+
+{% block title %}Подтвердить удаление{% endblock %}
+
+{% block content %}
+  <h1>Удалить округ</h1>
+  <p class="muted">Вы уверены, что хотите удалить округ "{{ obj.name }}" ({{ obj.state.name }})?</p>
+
+  <form method="post">
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+    <div style="margin-top:12px">
+      <button type="submit">Подтвердить удаление</button>
+      <a href="/counties/" style="margin-left:12px">Отмена</a>
+    </div>
+  </form>
+{% endblock %}
